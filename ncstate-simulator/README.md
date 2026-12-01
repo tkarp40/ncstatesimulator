@@ -3,3 +3,5 @@ Windows: extract, run Download-Map.bat (Python 3, internet, may take minutes), t
 
 ## v0.4 architecture
 Adds name-matched façade profiles for Belltower, Hunt, Talley, Fitts-Woolard, Reynolds, Hill, Holladay, Gregg Museum, Capitol and engineering buildings. These are original approximate procedural interpretations, not surveyed models. Named OSM building ways are required for automatic matching; unnamed buildings retain generic façades. Existing map downloads can be copied into this folder. No new dependencies.
+
+v0.5: M opens full map; click a location or select a landmark and Teleport. R near Hunt, Hill or Talley enters a stylized separate interior; R exits. Original procedural brick/stone textures. Interior references: https://www.lib.ncsu.edu/hunt , https://www.lib.ncsu.edu/hill-library-map/see-and-do , https://gopack.com/documents/download/2018/7/16/WSOC_Media_Guide_For_GoPack.pdf . No third-party photographs bundled. Preserve existing world.json and optional elevation.json. Browser rendering not tested.

@@ -1,4 +1,4 @@
-﻿import json, urllib.request, urllib.parse, pathlib, time
+import json, urllib.request, urllib.parse, pathlib, time
 p=pathlib.Path(__file__).resolve().parent
 bbox='35.755,-78.735,35.812,-78.625'
 q=f'[out:json][timeout:180];(way[building]({bbox});way[highway]({bbox});way[natural=water]({bbox});way[leisure=park]({bbox}););out geom;'
@@ -21,4 +21,3 @@ try:
  if len(vals)!=n*n or any(v is None for v in vals): raise ValueError('Incomplete elevation')
  (p/'elevation.json').write_text(json.dumps({'n':n,'values':vals}));print('Elevation saved')
 except Exception as e: print('Elevation unavailable; procedural fallback:',e)
-
