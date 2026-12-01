@@ -1,8 +1,8 @@
-import json, urllib.request, urllib.parse, pathlib, time
+﻿import json, urllib.request, urllib.parse, pathlib, time
 p=pathlib.Path(__file__).resolve().parent
 bbox='35.755,-78.735,35.812,-78.625'
 q=f'[out:json][timeout:180];(way[building]({bbox});way[highway]({bbox});way[natural=water]({bbox});way[leisure=park]({bbox}););out geom;'
-for endpoint in ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']:
+for endpoint in ['https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter']:
  try:
   print('Downloading Raleigh map from',endpoint,flush=True)
   req=urllib.request.Request(endpoint,data=urllib.parse.urlencode({'data':q}).encode(),headers={'User-Agent':'NCStateSimulatorPrototype/0.3'})
@@ -21,3 +21,4 @@ try:
  if len(vals)!=n*n or any(v is None for v in vals): raise ValueError('Incomplete elevation')
  (p/'elevation.json').write_text(json.dumps({'n':n,'values':vals}));print('Elevation saved')
 except Exception as e: print('Elevation unavailable; procedural fallback:',e)
+
